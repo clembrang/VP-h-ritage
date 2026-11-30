@@ -1,0 +1,37 @@
+/* ===== JEU : HABILLE TON PROVENÇAL ===== */
+/* mise en page : silhouette à gauche, vêtements à droite */
+.hab{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:2rem;align-items:start;margin-top:1rem}
+.hab svg{display:block}
+#hab-svg{width:100%;height:auto;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+/* la silhouette s'entoure de pointillés quand on survole avec un vêtement */
+#hab-svg.over{outline:3px dashed var(--lavd);outline-offset:-3px}
+/* corps (groupe entier à 35 % d'opacité pour éviter les superpositions) */
+.hb{opacity:.35}
+.hb *{fill:var(--sage)}
+
+/* parties des vêtements : hc = couleur choisie, hs = ombre, hl = traits, hd = motif à pois */
+.hc{fill:var(--c)}
+.hs{fill:rgba(0,0,0,.15)}
+.hl{fill:none;stroke:rgba(0,0,0,.25);stroke-width:1.2}
+.hd{fill:url(#hab-dots)}
+.hp{cursor:grab;touch-action:none}
+
+/* liste des vêtements */
+.hab-help{margin-top:0}
+.hab-item{display:flex;gap:1rem;align-items:center;background:var(--lin);border:1px solid var(--line);padding:.6rem .9rem;margin-bottom:.6rem}
+.hab-item.on{border-color:var(--olive);background:#fff}
+.hab-drag{width:76px;height:64px;flex:none;cursor:grab;touch-action:none;user-select:none}
+.hab-drag svg{width:100%;height:100%}
+.hab-sw{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.35rem;align-items:center}
+.hab-sw button{width:22px;height:22px;border-radius:50%;border:1px solid var(--olive-d);cursor:pointer;padding:0}
+.hab-sw input{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer}
+.hab-msg{min-height:3.2em;font-style:italic}
+
+/* vêtement qui suit le doigt ou la souris */
+.hab-ghost{position:fixed;z-index:50;width:120px;height:100px;pointer-events:none;transform:translate(-50%,-50%);opacity:.9}
+.hab-ghost svg{width:100%;height:100%}
+
+@media(max-width:760px){
+  .hab{grid-template-columns:1fr}
+  #hab-svg{max-width:280px;margin:auto}
+}
