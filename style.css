@@ -48,8 +48,9 @@ p{max-width:62ch}
 /* ===== MENU ===== */
 /*style et disposition des onglets visibles sur l'accueil*/
 nav{position:sticky;top:0;z-index:5;display:flex;gap:2rem;align-items:center;overflow-x:auto;padding:.9rem 1.6rem;background:rgba(245,240,228,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav b{margin-right:auto;font:italic 500 1.35rem "Cormorant Garamond",serif;width:40px;height:48px;border:1px solid var(--olive);border-radius:50%;display:grid;place-items:center;flex:none}
-nav b a{color:var(--olive-d);border:0;padding:0;letter-spacing:0;text-transform:none;font:inherit}
+nav b{margin-right:auto;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;border:1px solid var(--olive);display:block}
+nav b a{display:block;width:100%;height:100%;padding:0;border:0}
+nav b img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 nav a{color:var(--ink);text-decoration:none;white-space:nowrap;font:500 .72rem Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:.4rem 0;border-bottom:1px solid transparent}
 nav a:hover{color:var(--olive)}
 nav a.on{color:var(--olive-d);border-bottom-color:var(--olive-d)}
@@ -145,7 +146,8 @@ footer{position:relative;margin-top:4rem;padding:3.5rem 1.6rem;text-align:center
 footer::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:radial-gradient(circle at 10px 10px,var(--olive-d) 10px,transparent 10.5px) 0 0/20px 10px repeat-x}
 footer p{margin:.3rem auto}
 footer .small{font-size:.85rem;opacity:.7}
-.monogram{display:inline-grid;place-items:center;width:46px;height:56px;border:1px solid var(--lav);border-radius:50%;font:italic 500 1.5rem "Cormorant Garamond",serif;color:var(--lin);margin-bottom:1rem}
+.monogram{display:block;width:60px;height:60px;border-radius:50%;overflow:hidden;border:1px solid var(--lav);margin:0 auto 1rem}
+.monogram img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
  
 /* ===== MOBILE ===== */
 /*optimisation du site sur téléphone*/
