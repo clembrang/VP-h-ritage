@@ -19,12 +19,16 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .mc-grille{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;max-width:520px;margin:1rem auto}
+    .mc-plateau{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,520px);gap:2rem;align-items:start;margin-top:1rem}
+    .mc-grille{width:100%;display:grid;grid-template-columns:repeat(13,1fr);gap:2px}
     .mc-case{position:relative;grid-column:var(--x);grid-row:var(--y);aspect-ratio:1}
     .mc-case input{width:100%;height:100%;min-width:0;padding:0;border:1px solid var(--olive-d);border-radius:0;background:#fff;color:var(--ink);text-align:center;text-transform:uppercase;font:500 clamp(.8rem,2.8vw,1.2rem) Jost,sans-serif}
     .mc-case input:focus{outline:2px solid var(--lavd);background:#EEEAF6}
     .mc-case span{position:absolute;top:1px;left:2px;font:500 .6rem/1 Jost,sans-serif;pointer-events:none}
-    .mc-defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;font-size:.95rem}
+    .mc-defs{font-size:.95rem}
+    .mc-defs h4{margin:0 0 .4rem}
+    .mc-defs ul+h4,.mc-defs div+div{margin-top:1.2rem}
+    @media(max-width:760px){.mc-plateau{grid-template-columns:1fr}.mc-grille{order:-1}}
     .mc-defs ul{list-style:none;padding:0;margin:0}
     .mc-resultat{margin-top:1.2rem;padding:1.2rem;text-align:center;border:2px solid;font:italic 500 1.8rem "Cormorant Garamond",serif}
     .mc-resultat:empty{display:none}
@@ -33,7 +37,7 @@
   `;
   document.head.appendChild(style);
 
-  zone.innerHTML = '<div class="mc-grille"></div><div class="mc-defs"></div>' +
+  zone.innerHTML = '<div class="mc-plateau"><div class="mc-defs"></div><div class="mc-grille"></div></div>' +
     '<p><button type="button" class="btn">Valider</button></p>' +
     '<div class="mc-resultat" aria-live="polite"></div>';
   const grille = zone.querySelector(".mc-grille");

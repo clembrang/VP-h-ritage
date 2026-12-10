@@ -1,6 +1,8 @@
 /* ===== JEU : HABILLE TON PROVENÇAL ===== */
 /* mise en page : silhouette à gauche, vêtements à droite (même sur téléphone) */
-.hab{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:1.2rem;align-items:start;margin-top:1rem;max-width:560px}
+.hab{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,260px);gap:1.2rem;align-items:start;margin-top:1rem;max-width:720px}
+.hab>#hab-svg{grid-column:2;grid-row:1}
+.hab>div{grid-column:1;grid-row:1}
 .hab svg{display:block}
 #hab-svg{width:100%;height:auto;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
 /* la silhouette s'entoure de pointillés quand on survole avec un vêtement */
