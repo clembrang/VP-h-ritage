@@ -114,7 +114,7 @@ section.tab.active{display:block}
 /*onglet "les matières" : style global et disposition des cadres explicatifs*/
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem;margin-top:2.2rem}
 .mat{background:var(--paper);padding-bottom:1.6rem;box-shadow:var(--shadow);color:var(--ink)}
-.mat::before{content:"";display:block;height:120px;background:var(--sprig-d),var(--c);margin-bottom:1.2rem}
+.mat::before{content:"";display:block;height:180px;background:var(--img,none) center/cover,var(--c);margin-bottom:1.2rem}
 .mat h3,.mat p{padding:0 1.5rem;margin-top:0}
 .mat h3{margin-bottom:.4rem}
 .mat p{margin:0;font-size:.97rem}
